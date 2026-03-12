@@ -9,11 +9,11 @@ public class PlayerController : MonoBehaviour
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
         bool sprint = Input.GetKey(KeyCode.LeftShift);
-        if (sprint && vertical > 0)
+        if (vertical > 0)
         {
             speed += aumento * Time.deltaTime;
         }
-        else if (!sprint)
+        else
         {
             speed -= aumento * Time.deltaTime;
             if (speed <= 5)
