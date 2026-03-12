@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Grapple : MonoBehaviour
 {
+    public Rigidbody rb;
     public Transform cameraTransform;
     public float maxDistance = 50f;
     public float grappleSpeed = 20f;
@@ -9,6 +10,12 @@ public class Grapple : MonoBehaviour
     private Vector3 grapplePoint;
     private bool isGrappling = false;
 
+    public LayerMask grappleLayer;
+
+    public void Start()
+    {
+            rb = GetComponent<Rigidbody>();
+    }
     void Update()
     {
         if (Input.GetMouseButtonDown(0))
@@ -31,8 +38,9 @@ public class Grapple : MonoBehaviour
     {
         RaycastHit hit;
 
-        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, maxDistance))
+        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, maxDistance, grappleLayer))
         {
+
             grapplePoint = hit.point;
             isGrappling = true;
         }
@@ -40,11 +48,8 @@ public class Grapple : MonoBehaviour
 
     void MoveToPoint()
     {
-        transform.position = Vector3.MoveTowards(
-            transform.position,
-            grapplePoint,
-            grappleSpeed * Time.deltaTime
-        );
+        Vector3 direction = (grapplePoint - transform.position).normalized;
+        rb.AddForce(direction * grappleSpeed, ForceMode.Acceleration);
     }
 
     void StopGrapple()
